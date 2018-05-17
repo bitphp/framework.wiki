@@ -1,3 +1,18 @@
+- `Crear una plantilla`_
+- `Mostrar una plantilla`_
+- `Enviar parametros a las plantillas`_
+- `El lenguaje Medusa`_
+
+  - `Short echo`_
+  - `Short array`_
+  - `Bloques de control`_
+  - `Utilidades`_
+  - `Herencia`_
+
+- `Incluir plantillas dentro de otras`_
+- `Cache de plantillas`_
+- `Debug de plantillas`_
+
 Crear una plantilla
 ===================
 
