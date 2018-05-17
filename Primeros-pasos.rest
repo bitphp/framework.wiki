@@ -1,0 +1,28 @@
+La estructura de ficheros
+-------------------------
+
+Si seguiste la guía de instalación al pie de la letra, dentro de la carpeta */var/www/bitphp* debes tener las siguientes carpetas:
+
+- **app** es el directorio de la aplicación (modelos, controladores, etc.)
+- **bitphp** ficheros fuente de Bitphp
+- **web aquí** irán ficheros como hojas de estilo, javascripts, imagenes, y el index.php
+- **autoload.php** es el fichero para la autocarga de clases
+
+Hola mundo
+----------
+
+En la carpeta */app/web/* se encuentra el archivo index.php, en este se definen las rutas, vamos a editarlo y sustituir su contenido por:
+
+::
+
+  <?php
+
+    require '../autoload.php';
+    
+    use \Bitphp\Route;
+    
+    Route::match('GET /hello', function() {
+      echo "Hola mundo!";
+    });
+
+Entra a la dirección *http://localhost/hello* desde tu navegador para ver el resultado. **¡Está todo listo!** ahora tienes Bitphp instalado y funcionando.
