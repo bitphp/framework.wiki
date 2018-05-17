@@ -1,6 +1,3 @@
-Otros manejadores
------------------
-
 Si deseas conectar a otros manejadores de bases de datos, MongoDB por ejemplo, Bitphp propone la siguiente solución; Crear un modelo base extendiendo a la clase *Bitphp\Database\Model* y utilizar los parámetros de conexión qué esta clase lee de la configuración:
 
 */app/config.json*
