@@ -1,0 +1,231 @@
+Request
+-------
+
+  \Bitphp\Http\Request
+
+Es una clase que ayuda a la lectura de datos enviados desde el cliente (formularios, cookies, headers, etc.), desde alguna ruta o controlador. Este tipo de parámetros los lees normalmente por medio de las variables $_GET, $_POST o $_COOKIE, la diferencia es que con Bitphp estas son filtradas para evitar posibles fallos de seguridad.
+
+Ej.1 leer *post* desde *index.php*
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Http\Request;
+
+  $foo = Request::post('foo'); // $_POST['foo']
+
+Ej.2 Desde un controlador
+
+::
+
+  <?php
+
+  namespace Controllers;
+
+  use \Bitphp\Http\Request;
+
+  class MyController {
+
+    public static function foo() {
+      $foo = Request::post('foo'); // $_POST['foo']
+    }
+  }
+
+**Parámetros post**
+
+  \Bitphp\Http\Request::post(string $index [, bool $filter=true])
+
+::
+
+  <?php
+
+   // ...
+   $foo = Request::post('foo'); // $_POST['foo']
+   // ...
+
+Parámetros get
+--------------
+
+  \Bitphp\Http\Request::get(string $index [, bool $filter=true])
+
+::
+
+  <?php
+
+   // ...
+   $bar = Request::get('bar'); // $_GET['bar']
+   // ...
+
+Lectura de cookies
+------------------
+
+  \Bitphp\Http\Request::cookie(string $index [, bool $filter=true])
+
+::
+
+  <?php
+
+   // ...
+   $bar = Request::cookie('bar'); // $_COOKIE['bar']
+   // ...
+
+Lectura de cabeceras Http
+-------------------------
+
+  \Bitphp\Http\Request::header(string $index [, bool $filter=true])
+
+::
+
+ <?php
+
+   // ...
+   $content_type = Request::header('content-type');
+   // ...
+
+Otros métodos Http de entrada
+-----------------------------
+
+  \Bitphp\Http\Request::input(string $index [, bool $filter=true])
+
+Php no tiene una forma de recibir parametros por medio de otros metodos http (put, patch, delete, etc) como lo hace con get y post, sin embargo con bitphp, si los parametros qué quieres recibir son enviados por algún otro método http, usa *\Bitphp\Http\Request::input()*:
+
+::
+
+  <?php
+
+   // ...
+   $foo = Request::input('foo');
+   // ...
+
+*Nota*
+
+  Si deseas qué las variables de entrada no sean filtradas pasa el segundo parámetro para post(), get() y input() como false:
+
+  ::
+
+    <?php
+
+     // ...
+     $foo = Request::post('foo', false);
+    // ...
+
+Response
+--------
+
+  \Bitphp\Http\Response
+
+Puedes utilizar la clase *\Bitphp\Http\Response*, principalmente para indicar los estados de respuesta (404, 500, etc.) o enviar tipos de datos especiales (xml o json).
+
+Ej.1 Enviar código de estado 404 desde *index.php*
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Http\Response;
+
+  Route::ifNotMatch(function() {
+    Response::status(404);
+    echo "404 Not Found";
+  });
+
+Ej.2 Enviar código de estado 404 desde un controlador
+
+::
+
+  <?php
+
+  namespace Controllers;
+
+  use \Bitphp\Http\Response;
+
+  class ErrorPages {
+
+    public static function notFound() {
+      Response::status(404);
+      echo "404 Not Found";
+    }
+  }
+
+Códigos de estado
+----------------- 
+
+  \Bitphp\Http\Response::status(int $code)
+
+Usa el método *Response::status()*, para indicar la cabecera de estado que deseas enviar, *$code* es el numero correspondiente al mensaje de estado, los estados disponibles son:
+
+:: 
+
+  Código  Mensaje de Estado
+  200     OK
+  201     Created
+  202     Accepted
+  204     No content
+  301     Moved Permanently
+  302     Found
+  303     See other
+  304     Not Modified
+  400     Bad Request
+  401     Unauthorized
+  403     Forbidden
+  404     Not Found
+  405     Method Not Allowed
+  410     Gone
+  415     Unsupported Media Type
+  422     Unprocessable Entity
+  429     Too Many Requests
+  500     Internal Server Error
+
+Formato de respuesta
+--------------------
+
+Las aplicaciónes restful son una tendencia actualmente, es común qué estas API’s respondan en formatos Json o Xml.
+
+**Respuesta en formato JSON**
+
+  \Bitphp\Http\Response::json(mixed $data)
+
+Para este método *$data* puede ser un *array*, o un *string en formato json*, las cabeceras necesarias son enviadas automáticamente para qué el cliente sepa que es una respuesta en formato json.
+
+Ej.1
+
+::
+
+  <?php
+
+   use \Bitphp\Http\Response;
+
+   Response::json(array(
+        'foo' => 'bar'
+      , 'baz' => 'quux'
+   ));
+
+Ej.2 
+
+:: 
+
+  <?php
+
+   use \Bitphp\Http\Response;
+
+   Response::json('{"foo":"bar","quux":true}');
+
+Respuesta en formato XML
+------------------------
+
+  \Bitphp\Http\Response::xml(string $data)
+
+Para enviar una respuesta del tipo xml *$data* debe ser explicitamente una cadena en formato xml.
+
+::
+
+  <?php
+
+   use \Bitphp\Http\Response;
+
+   Response::json("<foo><bar>quux</bar></foo>");
