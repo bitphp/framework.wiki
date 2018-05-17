@@ -1,3 +1,12 @@
+- `Enrutamiento básico`_
+- `Métodos Http para enrutamiento`_
+- `Rutas con parámetros`_
+- `Micro validación de parámetros`_
+- `Validación de parámetros con expresiones regulares`_
+- `Agrupamiento de rutas`_
+- `Ruta por defecto`_
+
+
 Enrutamiento básico
 -------------------
 
@@ -47,7 +56,7 @@ Es necesario indicar el método http al qué responde la ruta, ya qué pueden ex
   La definición de la ruta, método y path, deben ir **separados por un espacio**, el método Http no es *case sensitive* por lo 
   qué puede ir en mayúsculas o minúsculas.
 
-Rutas con parametros
+Rutas con parámetros
 --------------------
 
 Si necesitas capturar datos de los fragmentos de la URI solo define dichos fragmentos como parametros en la ruta:
