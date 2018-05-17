@@ -1,3 +1,6 @@
+- `Url Base`_
+- `Path solicitado`_
+
 Url Base
 ========
 
