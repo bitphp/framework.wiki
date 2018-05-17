@@ -1,0 +1,75 @@
+Documentación de Bitphp
+=======================
+
+Instalación y configuración
+---------------------------
+
+- `Instalación <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n/>`_
+- `Requisitos <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#requisitos>`_
+- `Configuracion del servidor <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#configuraci%C3%B3n-del-servidor>`_
+
+  - `Nginx <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#nginx>`_
+  - `Apache <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#apache>`_
+
+- `Instalacion via composer <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#instalacion-via-composer>`_
+- `Instalación vía git <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#instalaci%C3%B3n-v%C3%ADa-git>`_
+- `Comprobación de la instalación <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#comprobaci%C3%B3n-de-la-instalaci%C3%B3n>`_
+- `Otras configuraciones <https://github.com/bitphp/framework/wiki/Instalaci%C3%B3n#otras-configuraciones>`_
+
+Basicos
+-------
+
+- `Primeros pasos <https://github.com/bitphp/framework/wiki/Primeros-pasos>`_
+- `Routing <https://github.com/bitphp/framework/wiki/Routing>`_
+- `Controllers <https://github.com/bitphp/framework/wiki/Controllers>`_
+
+  - `Enlazar ruta <https://github.com/bitphp/framework/wiki/Controllers#enlazar-ruta>`_
+  - `Definir controladores <https://github.com/bitphp/framework/wiki/Controllers#definici%C3%B3n-de-un-controlador>`_
+  - `Parametros de la ruta <https://github.com/bitphp/framework/wiki/Controllers#par%C3%A1metros-de-la-ruta>`_
+   
+- `HTTP <https://github.com/bitphp/framework/wiki/HTTP>`_
+
+  - `Request <https://github.com/bitphp/framework/wiki/HTTP#request>`_
+  - `Response <https://github.com/bitphp/framework/wiki/HTTP#response>`_
+
+Bases de datos
+--------------
+
+- `Models <https://github.com/bitphp/framework/wiki/Models>`_
+- Cliente MySql
+- `Otros manejadores <https://github.com/bitphp/framework/wiki/Otros-manejadores-de-bases-de-datos>`_
+
+Front end
+---------
+
+- `Views <https://github.com/bitphp/framework/wiki/Views>`_
+
+  - `Crear una vista <https://github.com/bitphp/framework/wiki/Views#crear-una-vista>`_
+  - `Mostrar una vista <https://github.com/bitphp/framework/wiki/Views#mostrar-una-vista>`_
+  - `Enviar variables a las vistas <https://github.com/bitphp/framework/wiki/Views#enviar-parametros-a-las-vistas>`_
+  - `Incluir vistas dentro de las vistas <https://github.com/bitphp/framework/wiki/Views#incluir-vistas-dentro-de-otras-vistas>`_
+  - `Cache <https://github.com/bitphp/framework/wiki/Views#cache-de-vistas>`_
+
+- `Medusa: motor de plantillas <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas>`_
+
+  - `Crear plantilla <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#crear-una-plantilla>`_
+  - `Usar plantilla <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#mostrar-una-plantilla>`_
+  - `Enviar variables a la plantilla <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#enviar-parametros-a-las-plantillas>`_
+  - `El lenguaje medusa: sintaxis <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#el-lenguaje-medusa>`_
+  - `Utilidades <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#utilidades>`_
+  - `Herencia <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#herencia>`_
+  - `Cache <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#cache-de-plantillas>`_
+  - `Debuggin <https://github.com/bitphp/framework/wiki/Medusa:-Motor-de-plantillas#debug-de-plantillas>`_
+
+Herramientas del nucleo
+-----------------------
+
+- `Sistema de cache <https://github.com/bitphp/framework/wiki/Sistema-de-cache>`_
+- Fichero de configuracion
+- `URL <https://github.com/bitphp/framework/wiki/Url>`_
+
+Otros
+-----
+
+- Modulos
+- `Guia de contribución <https://github.com/bitphp/framework/wiki/Guia-de-contribuci%C3%B3n>`_
