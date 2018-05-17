@@ -1,7 +1,7 @@
 Request
 -------
 
-  \Bitphp\Http\Request
+  \\Bitphp\\Http\\Request
 
 Es una clase que ayuda a la lectura de datos enviados desde el cliente (formularios, cookies, headers, etc.), desde alguna ruta o controlador. Este tipo de parámetros los lees normalmente por medio de las variables $_GET, $_POST o $_COOKIE, la diferencia es que con Bitphp estas son filtradas para evitar posibles fallos de seguridad.
 
@@ -36,7 +36,7 @@ Ej.2 Desde un controlador
 
 **Parámetros post**
 
-  \Bitphp\Http\Request::post(string $index [, bool $filter=true])
+  \\Bitphp\\Http\\Request::post(string $index [, bool $filter=true])
 
 ::
 
@@ -49,7 +49,7 @@ Ej.2 Desde un controlador
 Parámetros get
 --------------
 
-  \Bitphp\Http\Request::get(string $index [, bool $filter=true])
+  \\Bitphp\\Http\\Request::get(string $index [, bool $filter=true])
 
 ::
 
@@ -62,7 +62,7 @@ Parámetros get
 Lectura de cookies
 ------------------
 
-  \Bitphp\Http\Request::cookie(string $index [, bool $filter=true])
+  \\Bitphp\\Http\\Request::cookie(string $index [, bool $filter=true])
 
 ::
 
@@ -75,7 +75,7 @@ Lectura de cookies
 Lectura de cabeceras Http
 -------------------------
 
-  \Bitphp\Http\Request::header(string $index [, bool $filter=true])
+  \\Bitphp\\Http\\Request::header(string $index [, bool $filter=true])
 
 ::
 
@@ -88,7 +88,7 @@ Lectura de cabeceras Http
 Otros métodos Http de entrada
 -----------------------------
 
-  \Bitphp\Http\Request::input(string $index [, bool $filter=true])
+  \Bitphp\\Http\\Request::input(string $index [, bool $filter=true])
 
 Php no tiene una forma de recibir parametros por medio de otros metodos http (put, patch, delete, etc) como lo hace con get y post, sin embargo con bitphp, si los parametros qué quieres recibir son enviados por algún otro método http, usa *\Bitphp\Http\Request::input()*:
 
@@ -115,7 +115,7 @@ Php no tiene una forma de recibir parametros por medio de otros metodos http (pu
 Response
 --------
 
-  \Bitphp\Http\Response
+  \\Bitphp\\Http\\Response
 
 Puedes utilizar la clase *\Bitphp\Http\Response*, principalmente para indicar los estados de respuesta (404, 500, etc.) o enviar tipos de datos especiales (xml o json).
 
@@ -155,7 +155,7 @@ Ej.2 Enviar código de estado 404 desde un controlador
 Códigos de estado
 ----------------- 
 
-  \Bitphp\Http\Response::status(int $code)
+  \\Bitphp\\Http\\Response::status(int $code)
 
 Usa el método *Response::status()*, para indicar la cabecera de estado que deseas enviar, *$code* es el numero correspondiente al mensaje de estado, los estados disponibles son:
 
@@ -188,7 +188,7 @@ Las aplicaciónes restful son una tendencia actualmente, es común qué estas AP
 
 **Respuesta en formato JSON**
 
-  \Bitphp\Http\Response::json(mixed $data)
+  \\Bitphp\\Http\\Response::json(mixed $data)
 
 Para este método *$data* puede ser un *array*, o un *string en formato json*, las cabeceras necesarias son enviadas automáticamente para qué el cliente sepa que es una respuesta en formato json.
 
@@ -218,7 +218,7 @@ Ej.2
 Respuesta en formato XML
 ------------------------
 
-  \Bitphp\Http\Response::xml(string $data)
+  \\Bitphp\\Http\\Response::xml(string $data)
 
 Para enviar una respuesta del tipo xml *$data* debe ser explicitamente una cadena en formato xml.
 
