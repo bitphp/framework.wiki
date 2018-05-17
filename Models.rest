@@ -1,3 +1,8 @@
+- `Creación de un modelo`_
+- `Parámetros de conexión`_
+- `Cómo usar los modelos`_
+- `Conectar usando un alias`_
+
 Creación de un modelo
 ---------------------
 
@@ -13,7 +18,7 @@ Los modelos se crean en la carpeta *app/models/*, **deben** ser nombrados en upp
     // ...
   }
 
-Parametros de conexión
+Parámetros de conexión
 ----------------------
 
 Se pueden definir los parametros de conexión, usuario, contraseña y host, para usar en todos los modelos desde el archivo de configuración *app/config.json*:
