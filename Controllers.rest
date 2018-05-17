@@ -1,0 +1,89 @@
+Enlazar ruta
+------------
+
+En lugar de una función (callback) puedes enlazar un controlador a una ruta. *Route::match($route, $controller)*, en donde *$route* es la ruta para enlazar, ver enrutamiento, y *$controller* es una cadena con el formato *controlador@función*:
+
+*index.php*
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Route;
+
+  Route::match('GET /user/logout', 'user@logout');
+  Route::match('POST /user/login', 'user@login');
+
+Definición de un controlador
+----------------------------
+
+Los controladores se crean en la carpeta *app/controllers*, el controlador **debe** ser nombrado en uppercase, ej. *app/controllers/User.php*, **debe** contener una clase con el mismo nombre del archivo y debe pertenecer al espacio de nombres *\Controllers*, y sus métodos **deben** ser *estáticos* y de *acceso público*:
+
+*app/controllers/User.php*
+
+::
+
+  <?php
+
+  namespace Controllers;
+
+  class User {
+
+    public static function logout() {
+      // ...
+    }
+
+    public static function login() {
+      // ...
+    }
+  }
+
+Puedes usar los controladores directamente a través de la clase *\Controllers\NombreDelControlador* y la auto-carga de Bitphp se encargará de incluir el archivo del controlador:
+
+*index.php*
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Route;
+
+  Route::match('GET /user/logout', function() {
+    \Controllers\User::login();
+  });
+
+Parámetros de la ruta
+---------------------
+
+El *$callback* tradicional de la ruta recibe los parámetros solicitados a través de parámetros en la función, para la función del controlador qué se llama es exactamente lo mismo:
+
+*index.php*
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Route;
+
+  Route::match('GET /user/$user_id/photo/$photo_id', 'user@photo');
+
+*app/controllers/User.php*
+
+::
+
+  <?php
+
+  namespace Controllers;
+
+  class User {
+
+    public static function photo($user_id, $photo_id) {
+      // ...
+    }
+  }
