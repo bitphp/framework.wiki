@@ -1,7 +1,9 @@
 - `Requisitos`_
 - `Configuración del servidor`_
-- `Nginx`_
-- `Apache`_
+
+  - `Nginx`_
+  - `Apache`_
+
 - `Instalacion via composer`_
 - `Instalación vía git`_
 - `Comprobación de la instalación`_
