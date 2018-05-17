@@ -1,5 +1,19 @@
+- `Request`_
+
+  - `Parámetros post`_
+  - `Parámetros get`_
+  - `Lectura de cookies`_
+  - `Lectura de cabeceras Http`_
+  - `Otros métodos Http de entrada`_
+
+- `Response`_
+
+  - `Códigos de estado`_
+  - `JSON Response`_
+  - `XML Response`_
+
 Request
--------
+=======
 
   \\Bitphp\\Http\\Request
 
@@ -34,7 +48,8 @@ Ej.2 Desde un controlador
     }
   }
 
-**Parámetros post**
+Parámetros post
+---------------
 
   \\Bitphp\\Http\\Request::post(string $index [, bool $filter=true])
 
@@ -113,7 +128,7 @@ Php no tiene una forma de recibir parametros por medio de otros metodos http (pu
     // ...
 
 Response
---------
+========
 
   \\Bitphp\\Http\\Response
 
@@ -181,12 +196,8 @@ Usa el método *Response::status()*, para indicar la cabecera de estado que dese
   429     Too Many Requests
   500     Internal Server Error
 
-Formato de respuesta
---------------------
-
-Las aplicaciónes restful son una tendencia actualmente, es común qué estas API’s respondan en formatos Json o Xml.
-
-**Respuesta en formato JSON**
+JSON Response
+-------------
 
   \\Bitphp\\Http\\Response::json(mixed $data)
 
@@ -215,8 +226,8 @@ Ej.2
 
    Response::json('{"foo":"bar","quux":true}');
 
-Respuesta en formato XML
-------------------------
+XML Response
+------------
 
   \\Bitphp\\Http\\Response::xml(string $data)
 
