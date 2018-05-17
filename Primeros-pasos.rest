@@ -1,3 +1,6 @@
+- `La estructura de ficheros`_
+- `Hola mundo`_
+
 La estructura de ficheros
 -------------------------
 
@@ -5,7 +8,7 @@ Si seguiste la guía de instalación al pie de la letra, dentro de la carpeta */
 
 - **app** es el directorio de la aplicación (modelos, controladores, etc.)
 - **bitphp** ficheros fuente de Bitphp
-- **web aquí** irán ficheros como hojas de estilo, javascripts, imagenes, y el index.php
+- **web** aquí irán ficheros como hojas de estilo, javascripts, imágenes, y el index.php
 - **autoload.php** es el fichero para la autocarga de clases
 
 Hola mundo
