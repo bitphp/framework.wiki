@@ -1,0 +1,121 @@
+Creación de un modelo
+---------------------
+
+Los modelos se crean en la carpeta *app/models/*, **deben** ser nombrados en uppercase y **deben** contener una clase con el mismo nombre del archivo perteneciente el espacio de nombres *\Models*, ej. para el modelo *app/models/Users*.php:
+
+::
+
+  <?php
+
+  namespace Models;
+
+  class Users {
+    // ...
+  }
+
+Parametros de conexión
+----------------------
+
+Se pueden definir los parametros de conexión, usuario, contraseña y host, para usar en todos los modelos desde el archivo de configuración *app/config.json*:
+
+::
+
+  {
+    "db.user": "your_us3r",
+    "db.pass": "your_p4ssw0rd",
+    "db.host": "localhost"
+  }
+
+Y para utilizarlos simplemente extiende tu modelo a partir de la clase *\Bitphp\Database\Model*, con esto el modelo hereda el método estático self::loadConfiguration() qué cargara las propiedades *self::$user*, *self::$pass* y *self::$host* con los valores definidos en la configuración:
+
+::
+
+  <?php
+
+  namespace Models;
+
+  use \Bitphp\Database\Model;
+
+  class Users extends Model {
+
+    protected $pdo;
+
+    protected static function connect() {
+      self::loadConfiguration();
+
+      // ahora estas propiedades tiene el valor definido en la configuración
+      // self::$user, self::$pass, self::$host
+
+      // Ej. Conectar mysql via PDO
+      self::$pdo = new PDO('mysql:host='.self::$host.';dbname=prueba', self::$user, self::$pass);
+    }
+
+    public static function find($id) {
+      // ... consulta a través del objeto PDO self::$pdo
+    }
+  }
+
+Cómo usar los modelos
+---------------------
+
+Desde el controlador o una ruta usa el modelo a través de la clase *\Models\MyModel*, la auto-carga de Bitphp se encargará de incluir el archivo del modelo.
+
+::
+
+  <?php
+
+  require '../autoload.php';
+
+  use \Bitphp\Route;
+
+  Route::match('GET /user/$user_id', function($user_id) {
+    $user = \Models\Users::find($user_id);
+  });
+
+Es por eso qué recomendamos qué tus modelos sean clases con métodos estáticos, para qué sean más cómodos de manejar desde los controladores, y de hecho la clase *\Bitphp\Database\Model* esta diseñada para funcionar en clases estáticas.
+
+Conectar usando un alias
+------------------------
+
+Puedes definir un alias para un nombre de una base de datos y que los modelos se conecten a ese alias, y en el momento de que el alias apunte a una base de datos diferente (Por ejemplo al pasar de una base de datos de desarrollo a una de producción, si el nombre de la base de datos es diferente evitaras cambiarlo en cada uno de los modelos) todos los modelos qué se conectan a ese alias se conectarán a la base de datos apuntada.
+
+Los alias se definen en el archivo de configuración */app/config.json* de la forma *db.alias.<nombre>*, ejemplo:
+
+*app/config.json*
+
+::
+
+  {
+    "db.alias.my_db_name": "my_db_name_develop"
+  }
+
+Para usar el alias desde el modelo:
+
+  \\Bitphp\\Database\\Model::alias(string $alias_name)
+
+Usa el método heredado *alias()* el cual recibe el nombre del alias y retorna la base de datos a la qué apunta, si no esta definido en la configuración retorna el mismo valor pasado:
+
+::
+
+  <?php
+
+  namespace Models;
+
+  use \Bitphp\Database\Model;
+
+  class Users extends Model {
+
+    protected $pdo;
+
+    protected static function connect() {
+      self::loadConfiguration();
+
+      $dbname = self::alias('great_db'); // apunta a local_great_db
+
+      self::$pdo = new PDO('mysql:host='.self::$host.';dbname='.$dbname, self::$user, self::$pass);
+    }
+
+    public static function find($id) {
+      // ... consulta a través del objeto PDO self::$pdo
+    }
+  }
