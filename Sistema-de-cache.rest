@@ -1,3 +1,7 @@
+- `Guardar datos en cache`_
+- `Leer datos del cache`_
+- `Ejemplo`_
+
 Sistema de cache
 ================
 
@@ -22,6 +26,7 @@ Leer datos del cache
 Lee el contenido previamente guardado con el identificador $id, en caso de no existir en cache, o simplemente no esta habilitado el cache para $owner retornará false.
 
 Ejemplo
+=======
 
 ::
 
