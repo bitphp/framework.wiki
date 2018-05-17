@@ -1,7 +1,9 @@
-Guia de contribución
-====================
+- `Filosofía`_
+- `Estándares de codificación`_
+- `Modificar o agregar ficheros al núcleo`_
+- `Crear módulos para Bitphp`_
 
-Filosófia
+Filosofía
 ---------
 
 Puedes ayudar al código fuente de Bitphp mejorando algoritmos o agregando funciones. El código de Bitphp cumple con ciertas reglas:
