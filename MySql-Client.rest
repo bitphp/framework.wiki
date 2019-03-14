@@ -1,0 +1,24 @@
+  use \\Bitphp\\Database\\MySqlClient;
+
+*MySqlClient* es una clase que extiende a *\\Bitphp\\Database\\Model* y permite realizar las operaciones básicas (CRUD) a una base de datos MySQL. 
+
+Ya que es una clase que extiende a la clase de Modelo base de Bitphp es necesario configurar los parámetros de conexión en el fichero de configuración *config.json*, tal y como se describe en `Models: parámetros de conexión  <https://github.com/bitphp/framework/wiki/Models#par%C3%A1metros-de-conexi%C3%B3n.>`_.
+
+Puedes usarla en el index.php:
+
+  <?php
+  
+  use \\Bitphp\\Route;
+
+  use \\Bitphp\\Database\\MySqlClient;
+  
+Conectando a la base de datos
+-----------------------------
+
+Se utiliza el método estático *connect* que recibe como parámetro el nombre de la base de datos a la que se va a conectar.
+
+  <?php
+
+  use \\Bitphp\\Database\\MySqlClient;
+
+  MySqlClient::connect('nombre_de_la_bd');
